@@ -1,90 +1,1081 @@
+
 ---
 import Layout from '../layouts/Layout.astro';
 import { cities } from '../data/cities';
 import { appliances } from '../data/appliances';
-import { PHONE_NUMBER, SITE_NAME, SITE_URL, generateLocalBusinessSchema } from '../utils/content';
+import {
+  PHONE_NUMBER,
+  SITE_NAME,
+  SITE_URL,
+  generateLocalBusinessSchema
+} from '../utils/content';
 
 const schemas = [generateLocalBusinessSchema()];
 const ogImage = `${SITE_URL}/images/og-homepage.webp`;
+
+const applianceCount = appliances.length;
+const cityCount = cities.length;
+
+const applianceServices = [
+  {
+    title: 'تعمیر یخچال و فریزر',
+    description: 'عیب‌یابی و تعمیر مشکلات سرمایش، کمپرسور، برد و سیستم دیفراست.',
+    slug: 'refrigerator'
+  },
+  {
+    title: 'تعمیر ماشین لباسشویی',
+    description: 'بررسی مشکلات تخلیه آب، لرزش، موتور، برد و دیگ لباسشویی.',
+    slug: 'washing-machine'
+  },
+  {
+    title: 'تعمیر کولر گازی',
+    description: 'سرویس و عیب‌یابی سیستم سرمایش، نشتی و مشکلات عملکرد کولر.',
+    slug: 'air-conditioner'
+  },
+  {
+    title: 'تعمیر پکیج',
+    description: 'بررسی مشکلات گرمایش، آب گرم مصرفی و عملکرد پکیج.',
+    slug: 'package'
+  }
+];
+
+const benefits = [
+  {
+    title: 'ارتباط مستقیم تلفنی',
+    description: 'برای ثبت درخواست و دریافت اطلاعات خدمات مستقیماً تماس بگیرید.'
+  },
+  {
+    title: 'پوشش شهرهای استان',
+    description: `معرفی خدمات تعمیرات در ${cityCount} شهر و منطقه تحت پوشش سایت.`
+  },
+  {
+    title: 'خدمات تخصصی',
+    description: 'مسیرهای جداگانه برای تعمیر لوازم خانگی و امداد خودرو.'
+  },
+  {
+    title: 'اطلاع از هزینه',
+    description: 'پیش از شروع کار درباره هزینه و شرایط انجام خدمات سؤال کنید.'
+  }
+];
+
 ---
 
 <Layout
-  title={`${SITE_NAME} | تعمیرات لوازم خانگی و امداد خودرو در استان سمنان`}
-  description={`مرکز تخصصی تعمیر لوازم خانگی و امداد خودرو در استان سمنان. تعمیر یخچال، لباسشویی، کولر گازی، پکیج و سایر لوازم خانگی در ۲۲ شهر استان. تماس فوری: ${PHONE_NUMBER}`}
+  title={`${SITE_NAME} | تعمیر لوازم خانگی و امداد خودرو در استان سمنان`}
+  description={`درخواست تعمیر لوازم خانگی و امداد خودرو در استان سمنان. مشاهده خدمات تعمیر یخچال، لباسشویی، کولر گازی، پکیج و خدمات خودروبر در شهرهای استان. تماس مستقیم: ${PHONE_NUMBER}`}
   schemas={schemas}
   ogImage={ogImage}
   preloadImage="/images/hero-homepage.webp"
 >
-  <section class="hero-section">
-    <img src="/images/hero-homepage.webp" alt="تعمیرات لوازم خانگی و امداد خودرو در استان سمنان" width="1200" height="600" loading="eager" fetchpriority="high" class="hero-img" />
-    <h1>تعمیرات لوازم خانگی و امداد خودرو در استان سمنان</h1>
-    <p>مرکز تخصصی {SITE_NAME} با تیمی از تکنسین‌های حرفه‌ای، خدمات تعمیر تمام انواع لوازم خانگی و امداد خودرو را در ۲۲ شهر استان سمنان ارائه می‌دهد. خدمات امداد فوری در همان روز با قطعات اصل و ضمانت.</p>
-    <a href={`tel:${PHONE_NUMBER}`} class="cta-phone" data-ga="call_click">تماس فوری: {PHONE_NUMBER}</a>
-  </section>
 
-  <section class="content-section">
-    <img src="/images/repair-homepage.webp" alt="تعمیرکار متخصص در حال تعمیر لوازم خانگی" width="800" height="500" loading="lazy" class="section-img" />
-    <h2>خدمات تعمیر لوازم خانگی</h2>
-    <p>{SITE_NAME} با بیش از ۱۰ سال تجربه در تعمیر لوازم خانگی در استان سمنان، تیمی متخصص و مجرب را در تمام شهرهای استان گرد هم آورده است. ما تعمیر تمام برندهای لوازم خانگی ایرانی و خارجی را با قطعات اصل و ضمانت ارائه می‌دهیم.</p>
-    <div class="card-grid">
-      {appliances.map((appliance) => (
-        <div class="card">
-          <h3><a href={`/تعمیرات/لوازم-خانگی/${appliance.slug}/`}>تعمیر {appliance.name}</a></h3>
-          <p>{appliance.uniqueIntro.substring(0, 100)}...</p>
+  <main class="home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-label">خدمات در استان سمنان</span>
+
+        <h1>
+          تعمیرات لوازم خانگی و امداد خودرو در استان سمنان
+        </h1>
+
+        <p class="hero-description">
+          برای تعمیر لوازم خانگی یا دریافت خدمات امداد خودرو،
+          خدمات موردنیاز خود را انتخاب کنید و برای ثبت درخواست،
+          مستقیماً با مرکز خدمات تماس بگیرید.
+        </p>
+
+        <div class="hero-actions">
+          <a href={`tel:${PHONE_NUMBER}`} class="primary-btn" data-ga="call_click">
+            <span class="btn-icon">☎</span>
+            تماس و ثبت درخواست
+          </a>
+
+          <a href="#services" class="secondary-btn">
+            مشاهده خدمات
+          </a>
         </div>
-      ))}
-    </div>
-  </section>
 
-  <section class="content-section">
-    <h2>شهرهای تحت پوشش در استان سمنان</h2>
-    <p>ما در تمام ۲۰ شهر استان سمنان خدمات تعمیر لوازم خانگی و امداد خودرو ارائه می‌دهیم. در هر شهر، تکنسین‌های نزدیک به شما اعزام می‌شوند تا در کمترین زمان ممکن مشکل شما را برطرف کنند.</p>
-    <div class="card-grid">
-      {cities.map((city) => (
-        <div class="card">
-          <h3><a href={`/تعمیرات/لوازم-خانگی/${city.slug}/`}>تعمیر لوازم خانگی در {city.name}</a></h3>
-          <p>{city.callout}</p>
+        <div class="hero-note">
+          <span class="note-dot"></span>
+          پاسخ‌گویی تلفنی برای راهنمایی و ثبت درخواست
         </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="content-section">
-    <img src="/images/towtruck-homepage.webp" alt="خودروبر و امداد خودرو در استان سمنان" width="800" height="600" loading="lazy" class="section-img" />
-    <h2>امداد خودرو و خودروبر</h2>
-    <p>علاوه بر تعمیرات لوازم خانگی، {SITE_NAME} خدمات امداد خودرو و خودروبر را نیز در تمام شهرهای استان سمنان ارائه می‌دهد. در صورت خرابی خودرو در جاده‌ها یا داخل شهر، با یک تماس تیم امداد ما به محل شما اعزام می‌شود.</p>
-    <div class="card-grid">
-      <div class="card">
-        <h3><a href="/خودروبر/">خودروبر و امداد خودرو</a></h3>
-        <p>خدمات یدک‌کش و امداد خودرو در تمام شهرهای استان سمنان</p>
       </div>
-      <div class="card">
-        <h3><a href="/خودروبر/سمنان/">امداد خودرو در سمنان</a></h3>
-        <p>امداد فوری خودرو و یدک‌کش در شهر سمنان</p>
-      </div>
-      <div class="card">
-        <h3><a href="/ضایعات/عمده/">ضایعات عمده</a></h3>
-        <p>خرید و فروش ضایعات فلزی و لوازم خانگی اسقاطی</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="cta-box">
-    <p><strong>خودروبر و امداد خودرو — آقای ابراهیم همتی</strong></p>
-    <a href={`tel:${PHONE_NUMBER}`} class="cta-phone" data-ga="call_click">{PHONE_NUMBER}</a>
-    <p style="margin-top: 16px;"><strong>تعمیرات لوازم خانگی — آقای تعمیر</strong></p>
-    <a href={`tel:${PHONE_NUMBER}`} class="cta-phone" data-ga="call_click">{PHONE_NUMBER}</a>
-  </section>
+      <div class="hero-visual">
+        <img
+          src="/images/hero-homepage.webp"
+          alt="خدمات تعمیر لوازم خانگی و امداد خودرو در استان سمنان"
+          width="1200"
+          height="600"
+          fetchpriority="high"
+          loading="eager"
+        />
 
-  <section class="content-section">
-    <h2>چرا {SITE_NAME}؟</h2>
-    <ul>
-      <li><strong>تکنسین متخصص:</strong> تمام تعمیرکارهای ما دارای مدرک تخصصی و سال‌ها تجربه هستند.</li>
-      <li><strong>قطعات اصل:</strong> ما فقط از قطعات اصل و باکیفیت استفاده می‌کنیم.</li>
-      <li><strong>ضمانت خدمات:</strong> تمام تعمیرات ما با ضمانت قطعات و خدمات ارائه می‌شود.</li>
-      <li><strong>امداد همان روز:</strong> تکنسین در کمترین زمان ممکن به منزل شما اعزام می‌شود.</li>
-      <li><strong>قیمت منصفانه:</strong> هزینه تعمیر قبل از شروع کار به شفاف‌ترین شکل اعلام می‌شود.</li>
-      <li><strong>پوشش گسترده:</strong> خدمات در تمام ۲۰ شهر استان سمنان ارائه می‌شود.</li>
-    </ul>
-  </section>
+        <div class="hero-floating-card">
+          <span class="floating-icon">☎</span>
+          <div>
+            <strong>تماس مستقیم</strong>
+            <a href={`tel:${PHONE_NUMBER}`}>{PHONE_NUMBER}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE CHOICE -->
+    <section class="service-selection" id="services">
+      <div class="section-heading">
+        <span class="eyebrow">خدمات ما</span>
+        <h2>به چه خدمتی نیاز دارید؟</h2>
+        <p>یکی از دو گروه خدمات زیر را انتخاب کنید.</p>
+      </div>
+
+      <div class="main-service-grid">
+
+        <a href="/تعمیرات/لوازم-خانگی/" class="main-service-card appliance-main">
+          <div class="main-service-image">
+            <img
+              src="/images/repair-homepage.webp"
+              alt="تعمیر تخصصی لوازم خانگی"
+              width="800"
+              height="500"
+              loading="lazy"
+            />
+            <span class="service-number">01</span>
+          </div>
+
+          <div class="main-service-content">
+            <span class="service-tag">تعمیر و سرویس</span>
+            <h3>تعمیرات لوازم خانگی</h3>
+            <p>
+              تعمیر و عیب‌یابی انواع لوازم خانگی از جمله یخچال،
+              لباسشویی، ظرفشویی، کولر گازی و پکیج در شهرهای استان سمنان.
+            </p>
+            <span class="service-link">مشاهده خدمات تعمیرات ←</span>
+          </div>
+        </a>
+
+        <a href="/خودروبر/" class="main-service-card vehicle-main">
+          <div class="main-service-image">
+            <img
+              src="/images/towtruck-homepage.webp"
+              alt="امداد خودرو و خدمات خودروبر در استان سمنان"
+              width="800"
+              height="500"
+              loading="lazy"
+            />
+            <span class="service-number">02</span>
+          </div>
+
+          <div class="main-service-content">
+            <span class="service-tag">امداد جاده‌ای و شهری</span>
+            <h3>امداد خودرو و خودروبر</h3>
+            <p>
+              دریافت اطلاعات و درخواست خدمات امداد خودرو،
+              یدک‌کش و خودروبر در مسیرها و شهرهای تحت پوشش استان سمنان.
+            </p>
+            <span class="service-link">مشاهده خدمات خودروبر ←</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- APPLIANCES -->
+    <section class="appliances-section">
+      <div class="section-heading">
+        <span class="eyebrow">تعمیر لوازم خانگی</span>
+        <h2>چه دستگاهی نیاز به تعمیر دارد؟</h2>
+        <p>
+          نوع دستگاه را انتخاب کنید تا اطلاعات خدمات و صفحه اختصاصی
+          تعمیر آن را مشاهده کنید.
+        </p>
+      </div>
+
+      <div class="appliance-grid">
+        {appliances.map((appliance) => (
+          <a
+            href={`/تعمیرات/لوازم-خانگی/${appliance.slug}/`}
+            class="appliance-card"
+          >
+            <span class="appliance-icon">⚙</span>
+            <div>
+              <h3>تعمیر {appliance.name}</h3>
+              <p>{appliance.uniqueIntro}</p>
+            </div>
+            <span class="card-arrow">←</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="center-action">
+        <a href="/تعمیرات/لوازم-خانگی/" class="outline-btn">
+          مشاهده تمام خدمات لوازم خانگی
+        </a>
+      </div>
+    </section>
+
+    <!-- VEHICLE SERVICES -->
+    <section class="vehicle-section">
+      <div class="vehicle-content">
+        <span class="eyebrow">خدمات خودرو</span>
+        <h2>امداد خودرو و خودروبر در استان سمنان</h2>
+
+        <p>
+          در صورت خرابی خودرو، نیاز به حمل خودرو یا بروز مشکل در مسیر،
+          صفحه خدمات امداد خودرو را بررسی کنید و برای اطلاع از شرایط
+          ارائه خدمات با شماره تماس مجموعه ارتباط بگیرید.
+        </p>
+
+        <div class="vehicle-features">
+          <div>✓ خدمات یدک‌کش</div>
+          <div>✓ خدمات خودروبر</div>
+          <div>✓ امداد خودرو در شهرها و جاده‌ها</div>
+          <div>✓ ثبت درخواست تلفنی</div>
+        </div>
+
+        <div class="vehicle-actions">
+          <a href="/خودروبر/" class="primary-btn">
+            مشاهده خدمات خودروبر
+          </a>
+          <a href={`tel:${PHONE_NUMBER}`} class="secondary-btn" data-ga="call_click">
+            تماس تلفنی
+          </a>
+        </div>
+      </div>
+
+      <div class="vehicle-image">
+        <img
+          src="/images/towtruck-homepage.webp"
+          alt="خودروبر برای حمل خودرو در استان سمنان"
+          width="800"
+          height="600"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <!-- CITIES -->
+    <section class="cities-section">
+      <div class="section-heading">
+        <span class="eyebrow">محدوده خدمات</span>
+        <h2>تعمیرات لوازم خانگی در شهرهای استان سمنان</h2>
+        <p>
+          شهر موردنظر خود را انتخاب کنید تا اطلاعات خدمات و محدوده
+          پوشش آن شهر را مشاهده کنید.
+        </p>
+      </div>
+
+      <div class="cities-grid">
+        {cities.map((city) => (
+          <a
+            href={`/تعمیرات/لوازم-خانگی/${city.slug}/`}
+            class="city-card"
+          >
+            <span class="city-icon">⌖</span>
+            <span>تعمیر لوازم خانگی در {city.name}</span>
+            <span class="city-arrow">←</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="coverage-note">
+        برای اطلاع از امکان اعزام تکنسین به منطقه خود، پیش از ثبت درخواست تماس بگیرید.
+      </p>
+    </section>
+
+    <!-- WHY US -->
+    <section class="benefits-section">
+      <div class="section-heading">
+        <span class="eyebrow">انتخاب آگاهانه</span>
+        <h2>چرا با {SITE_NAME} تماس بگیرید؟</h2>
+        <p>
+          اطلاعات خدمات، محدوده پوشش و شرایط ثبت درخواست را
+          پیش از تصمیم‌گیری بررسی کنید.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        {benefits.map((benefit, index) => (
+          <div class="benefit-card">
+            <span class="benefit-number">0{index + 1}</span>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process-section">
+      <div class="section-heading">
+        <span class="eyebrow">مراحل ثبت درخواست</span>
+        <h2>چطور خدمات دریافت کنیم؟</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-item">
+          <span>01</span>
+          <h3>انتخاب خدمت</h3>
+          <p>نوع تعمیر یا خدمات امداد خودرو را مشخص کنید.</p>
+        </div>
+
+        <div class="process-item">
+          <span>02</span>
+          <h3>تماس تلفنی</h3>
+          <p>با شماره مجموعه تماس بگیرید و مشکل خود را توضیح دهید.</p>
+        </div>
+
+        <div class="process-item">
+          <span>03</span>
+          <h3>بررسی شرایط</h3>
+          <p>درباره محدوده خدمات، هزینه و زمان انجام کار سؤال کنید.</p>
+        </div>
+
+        <div class="process-item">
+          <span>04</span>
+          <h3>ثبت درخواست</h3>
+          <p>در صورت توافق، درخواست خدمات خود را ثبت کنید.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCRAP -->
+    <section class="extra-service">
+      <div>
+        <span class="eyebrow">خدمات جانبی</span>
+        <h2>خرید و فروش ضایعات عمده</h2>
+        <p>
+          برای مشاهده اطلاعات مربوط به خرید و فروش ضایعات فلزی
+          و لوازم خانگی اسقاطی، وارد بخش ضایعات شوید.
+        </p>
+      </div>
+      <a href="/ضایعات/عمده/" class="outline-btn">
+        مشاهده خدمات ضایعات ←
+      </a>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <span class="eyebrow">ارتباط با مرکز خدمات</span>
+      <h2>برای دریافت اطلاعات و ثبت درخواست تماس بگیرید</h2>
+      <p>
+        خدمات تعمیرات لوازم خانگی و امداد خودرو در استان سمنان
+      </p>
+
+      <a
+        href={`tel:${PHONE_NUMBER}`}
+        class="final-phone"
+        data-ga="call_click"
+      >
+        ☎ {PHONE_NUMBER}
+      </a>
+
+      <span class="final-caption">
+        تماس مستقیم برای بررسی شرایط و ثبت درخواست خدمات
+      </span>
+    </section>
+
+  </main>
 </Layout>
+
+<style>
+  .home {
+    --navy: #14243a;
+    --blue: #1769aa;
+    --blue-dark: #105287;
+    --orange: #f28a32;
+    --text: #253449;
+    --muted: #68778a;
+    --line: #e6ebf1;
+    --soft: #f5f8fc;
+    color: var(--text);
+    overflow: hidden;
+  }
+
+  .home * {
+    box-sizing: border-box;
+  }
+
+  .hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 65px 24px 75px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero-label, .eyebrow {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    margin-bottom: 14px;
+  }
+
+  .hero-label {
+    background: #eaf3fc;
+    padding: 8px 15px;
+    border-radius: 30px;
+  }
+
+  .hero h1 {
+    color: var(--navy);
+    font-size: clamp(28px, 4vw, 45px);
+    line-height: 1.65;
+    font-weight: 900;
+    margin: 12px 0 18px;
+  }
+
+  .hero-description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2.2;
+    margin-bottom: 26px;
+  }
+
+  .hero-actions, .vehicle-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .primary-btn, .secondary-btn, .outline-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: .2s ease;
+  }
+
+  .primary-btn {
+    color: white;
+    background: var(--blue);
+    box-shadow: 0 8px 20px #1769aa25;
+  }
+
+  .primary-btn:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+  }
+
+  .secondary-btn {
+    color: var(--navy);
+    background: white;
+    border: 1px solid var(--line);
+  }
+
+  .secondary-btn:hover, .outline-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .btn-icon {
+    font-size: 19px;
+  }
+
+  .hero-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 22px;
+  }
+
+  .note-dot {
+    width: 9px;
+    height: 9px;
+    background: #24a36a;
+    border-radius: 50%;
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .hero-visual > img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 18px 45px #14243a20;
+  }
+
+  .hero-floating-card {
+    position: absolute;
+    bottom: -22px;
+    right: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 13px;
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    box-shadow: 0 8px 30px #14243a20;
+  }
+
+  .floating-icon {
+    background: #eaf3fc;
+    color: var(--blue);
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+
+  .hero-floating-card strong,
+  .hero-floating-card a {
+    display: block;
+  }
+
+  .hero-floating-card strong {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .hero-floating-card a {
+    direction: ltr;
+    text-align: right;
+    text-decoration: none;
+    font-weight: 900;
+    color: var(--navy);
+    margin-top: 5px;
+  }
+
+  .service-selection, .appliances-section,
+  .cities-section, .benefits-section, .process-section {
+    padding: 75px 24px;
+  }
+
+  .service-selection, .cities-section, .process-section {
+    background: var(--soft);
+  }
+
+  .section-heading {
+    text-align: center;
+    max-width: 730px;
+    margin: 0 auto 38px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(23px, 3vw, 32px);
+    color: var(--navy);
+    font-weight: 900;
+    line-height: 1.7;
+    margin: 0 0 10px;
+  }
+
+  .section-heading p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .main-service-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+  }
+
+  .main-service-card {
+    display: block;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: .25s ease;
+  }
+
+  .main-service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #14243a12;
+  }
+
+  .main-service-image {
+    position: relative;
+  }
+
+  .main-service-image img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+  }
+
+  .service-number {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    color: var(--blue);
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-weight: 900;
+  }
+
+  .main-service-content {
+    padding: 25px;
+  }
+
+  .service-tag {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .main-service-content h3 {
+    color: var(--navy);
+    font-size: 22px;
+    margin: 10px 0;
+  }
+
+  .main-service-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.1;
+    min-height: 60px;
+  }
+
+  .service-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .appliance-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .appliance-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 21px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: white;
+    text-decoration: none;
+    transition: .2s ease;
+  }
+
+  .appliance-card:hover {
+    border-color: var(--blue);
+    background: #f8fbff;
+  }
+
+  .appliance-icon {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #eaf3fc;
+    color: var(--blue);
+    font-size: 21px;
+  }
+
+  .appliance-card h3 {
+    font-size: 16px;
+    color: var(--navy);
+    margin: 0 0 7px;
+  }
+
+  .appliance-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  .card-arrow {
+    margin-right: auto;
+    color: var(--blue);
+    font-size: 19px;
+  }
+
+  .center-action {
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  .outline-btn {
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    background: white;
+  }
+
+  .vehicle-section {
+    max-width: 1150px;
+    margin: 20px auto;
+    padding: 65px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .vehicle-content h2 {
+    font-size: 30px;
+    line-height: 1.7;
+    color: var(--navy);
+    margin: 0 0 15px;
+  }
+
+  .vehicle-content > p {
+    color: var(--muted);
+    line-height: 2.2;
+    font-size: 15px;
+  }
+
+  .vehicle-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 25px 0;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .vehicle-features div {
+    padding: 12px;
+    background: var(--soft);
+    border-radius: 9px;
+  }
+
+  .vehicle-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+
+  .cities-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .city-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 17px;
+    border-radius: 10px;
+    background: white;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    transition: .2s ease;
+  }
+
+  .city-card:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  .city-icon {
+    color: var(--blue);
+    font-size: 20px;
+  }
+
+  .city-arrow {
+    margin-right: auto;
+  }
+
+  .coverage-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 25px;
+  }
+
+  .benefits-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .benefit-card {
+    padding: 23px;
+    background: var(--soft);
+    border-radius: 13px;
+  }
+
+  .benefit-number {
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .benefit-card h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin: 14px 0 9px;
+  }
+
+  .benefit-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .process-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .process-item {
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .process-item > span {
+    color: var(--blue);
+    font-size: 25px;
+    font-weight: 900;
+  }
+
+  .process-item h3 {
+    color: var(--navy);
+    font-size: 16px;
+  }
+
+  .process-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .extra-service {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .extra-service h2 {
+    color: var(--navy);
+    font-size: 21px;
+  }
+
+  .extra-service p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+  }
+
+  .final-cta {
+    margin-top: 65px;
+    padding: 65px 20px;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+  }
+
+  .final-cta .eyebrow {
+    color: #8fc8ff;
+  }
+
+  .final-cta h2 {
+    font-size: clamp(22px, 3vw, 31px);
+    line-height: 1.8;
+    margin: 5px 0 12px;
+  }
+
+  .final-cta p {
+    color: #d1dbea;
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .final-phone {
+    display: inline-block;
+    direction: ltr;
+    margin: 20px 0 10px;
+    padding: 16px 35px;
+    background: var(--orange);
+    color: white;
+    border-radius: 12px;
+    font-size: 23px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 8px 25px #0003;
+  }
+
+  .final-phone:hover {
+    background: #df7420;
+  }
+
+  .final-caption {
+    display: block;
+    color: #c6d4e4;
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  @media(max-width: 800px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 38px;
+      gap: 35px;
+    }
+
+    .hero-visual > img {
+      height: 300px;
+    }
+
+    .main-service-grid,
+    .vehicle-section {
+      grid-template-columns: 1fr;
+    }
+
+    .vehicle-section {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .benefits-grid,
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cities-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .extra-service {
+      margin: 25px 18px;
+    }
+  }
+
+  @media(max-width: 520px) {
+    .hero {
+      padding: 35px 17px 55px;
+    }
+
+    .hero h1 {
+      font-size: 27px;
+      line-height: 1.8;
+    }
+
+    .hero-description {
+      font-size: 14px;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-actions a {
+      width: 100%;
+    }
+
+    .hero-visual > img {
+      height: 235px;
+      border-radius: 14px;
+    }
+
+    .hero-floating-card {
+      right: 10px;
+      bottom: -25px;
+      padding: 10px;
+    }
+
+    .service-selection, .appliances-section,
+    .cities-section, .benefits-section, .process-section {
+      padding: 48px 16px;
+    }
+
+    .main-service-grid,
+    .appliance-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .main-service-image img {
+      height: 200px;
+    }
+
+    .cities-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .city-card {
+      padding: 12px 9px;
+      font-size: 12px;
+      gap: 5px;
+    }
+
+    .benefits-grid, .process-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vehicle-content h2 {
+      font-size: 24px;
+    }
+
+    .vehicle-features {
+      grid-template-columns: 1fr 1fr;
+      font-size: 12px;
+    }
+
+    .vehicle-image img {
+      height: 240px;
+    }
+
+    .extra-service {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 20px;
+    }
+
+    .extra-service .outline-btn {
+      width: 100%;
+    }
+
+    .final-cta {
+      padding: 48px 17px;
+    }
+
+    .final-phone {
+      font-size: 19px;
+      padding: 15px 25px;
+    }
+  }
+</style>
