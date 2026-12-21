@@ -11,145 +11,186 @@ export interface FaqItem {
   answer: string;
 }
 
+function safeList(items: string[] | undefined, limit = 3): string[] {
+  return (items || []).filter(Boolean).slice(0, limit);
+}
+
+function joinList(items: string[], separator = '، '): string {
+  return items.length ? items.join(separator) : 'برندهای مختلف';
+}
+
+function firstIssue(appliance: Appliance): string {
+  return appliance.commonIssues?.[0] || `عملکرد نامناسب ${appliance.name}`;
+}
+
+function secondIssue(appliance: Appliance): string {
+  return appliance.commonIssues?.[1] || firstIssue(appliance);
+}
+
+function cityNeighborhoods(city: City, limit = 3): string {
+  return joinList(safeList(city.neighborhoods, limit), '، ');
+}
+
+function cityBrands(appliance: Appliance, limit = 3): string {
+  return joinList(safeList(appliance.brands, limit), '، ');
+}
+
+function cleanText(value: string): string {
+  return String(value || '').replace(/\s+/g, ' ').trim();
+}
+
 // --- Unique content generators for Level-3 pages ---
 
-export function generateLevel3Intro(appliance: Appliance, city: City): string {
-  const neighborhoodList = city.neighborhoods.slice(0, 3).join('، ');
+export function generateLevel3Intro(
+  appliance: Appliance,
+  city: City
+): string {
+  const neighborhoods = cityNeighborhoods(city);
   const climateNote = generateClimateNote(appliance, city);
+  const issue = firstIssue(appliance);
+  const brands = cityBrands(appliance);
 
   const templates = [
-    `تعمیر ${appliance.name} در ${city.name} یکی از مهم‌ترین خدمات ارائه‌شده توسط ${SITE_NAME} است. با توجه به اینکه ${city.name} در فاصله ${city.distanceFromSemnan} مرکز استان قرار دارد و محله‌هایی مانند ${neighborhoodList} را در بر می‌گیرد، تیم تخصصی ما در کمترین زمان ممکن به منزل شما اعزام می‌شود. ${climateNote} متخصصین ما با سال‌ها تجربه در تعمیر برندهای مختلف ${appliance.name} آماده‌اند تا بهترین خدمات را با قیمت منصفانه به شما ارائه دهند. ${city.callout} و ما با تیم سیار خود در تمام محله‌های ${city.name} حاضر هستیم.`,
-    `آیا به دنبال تعمیرکار حرفه‌ای ${appliance.name} در ${city.name} هستید؟ ${SITE_NAME} با تیمی مجرب و قطعات اصل، خدمات تعمیر ${appliance.name} را در تمام مناطق ${city.name} از جمله ${neighborhoodList} ارائه می‌دهد. ${climateNote} قیمت تعمیر ${appliance.name} در ${city.name} در محدوده ${appliance.priceRange} است و تمام خدمات با ضمانت همراه است. ${city.callout} و این موضوع اهمیت سرویس منظم لوازم خانگی در این منطقه را دوچندان می‌کند.`,
-    `خدمات تعمیر ${appliance.name} در ${city.name} توسط ${SITE_NAME} با بالاترین استانداردهای کیفیت ارائه می‌شود. شهر ${city.name} با جمعیت ${city.population} نفر و محله‌های پرجمعیتی مانند ${neighborhoodList}، نیازمند خدمات تعمیراتی سریع و قابل اعتماد است. ${climateNote} متخصصین ما در تعمیر برندهای ${appliance.brands.slice(0, 3).join('، ')} و سایر برندهای ${appliance.name} تخصص دارند و با قطعات اصل، مشکلات دستگاه شما را برطرف می‌کنند. ${city.callout}.`,
+    `برای تعمیر ${appliance.name} در ${city.name}، ابتدا باید نوع خرابی و وضعیت قطعات دستگاه بررسی شود. ساکنان مناطقی مانند ${neighborhoods} می‌توانند برای ثبت درخواست و دریافت اطلاعات درباره خدمات تعمیر با ${SITE_NAME} تماس بگیرند. ${climateNote} از مشکلات قابل بررسی در این دستگاه می‌توان به ${issue} اشاره کرد. خدمات مربوط به برندهای ${brands} نیز بر اساس مدل دستگاه و نوع ایراد قابل بررسی است. ${cleanText(city.callout || '')}`,
+
+    `اگر ${appliance.name} شما در ${city.name} دچار مشکل شده است، تشخیص صحیح علت خرابی اولین قدم برای انتخاب روش تعمیر خواهد بود. ${SITE_NAME} اطلاعات و درخواست‌های مربوط به تعمیر ${appliance.name} را برای ساکنان ${city.name} پیگیری می‌کند. در مناطقی مانند ${neighborhoods} نیز می‌توانید برای هماهنگی خدمات تماس بگیرید. ${climateNote} هزینه و امکان تعمیر پس از مشخص شدن مدل دستگاه، نوع خرابی و قطعات موردنیاز قابل برآورد است.`,
+
+    `خدمات تعمیر ${appliance.name} در ${city.name} به نوع دستگاه، برند، عمر قطعات و علت خرابی بستگی دارد. اگر در محله‌های ${neighborhoods} سکونت دارید، می‌توانید از طریق شماره ${PHONE_NUMBER} درخواست خود را ثبت کنید. ${climateNote} برندهای ${brands} از جمله برندهایی هستند که اطلاعات تعمیر آن‌ها قابل بررسی است. پیش از شروع تعمیر، درباره علت خرابی و هزینه احتمالی از تعمیرکار توضیح بخواهید.`,
   ];
 
   const index = hashString(appliance.slug + city.slug) % templates.length;
   return templates[index];
 }
 
-export function generateClimateNote(appliance: Appliance, city: City): string {
+export function generateClimateNote(
+  appliance: Appliance,
+  city: City
+): string {
+  const climate = cleanText(city.climate || 'شرایط آب‌وهوایی منطقه');
+
   const climateApplianceMap: Record<string, string[]> = {
     'کولر-گازی': [
-      `با توجه به آب‌وهوای ${city.climate} در ${city.name}، تعمیر کولر گازی اهمیت ویژه‌ای دارد و در فصول گرم تقاضا برای این服务 به شدت افزایش می‌یابد.`,
-      `آب‌وهوای ${city.name} (${city.climate}) باعث می‌شود کولر گازی بیشترین استفاده را داشته باشد و سرویس منظم آن ضروری است.`,
+      `در شهر ${city.name}، شرایط آب‌وهوایی ${climate} می‌تواند بر میزان استفاده از کولر گازی تأثیر بگذارد. بررسی فیلترها، مسیر تخلیه آب و وضعیت عملکرد دستگاه در زمان سرویس اهمیت دارد.`,
+      `میزان استفاده از کولر گازی در ${city.name} به فصل و شرایط آب‌وهوایی ${climate} بستگی دارد. تمیز بودن فیلترها و بررسی دوره‌ای دستگاه می‌تواند به حفظ عملکرد مناسب آن کمک کند.`,
     ],
     'پکیج': [
-      `با توجه به آب‌وهوای ${city.climate} در ${city.name}، پکیج و آبگرمکن در فصل زمستان پرتقاضاترین خدمت ما هستند.`,
-      `زمستان‌های سرد ${city.name} با ${city.climate}، اهمیت تعمیر و سرویس منظم پکیج را دوچندان می‌کند.`,
+      `در ${city.name}، با توجه به شرایط آب‌وهوایی ${climate}، عملکرد پکیج در فصل‌های سرد اهمیت بیشتری پیدا می‌کند. بررسی فشار مدار، وضعیت اتصالات و عملکرد سیستم گرمایش از موارد مهم در عیب‌یابی است.`,
+      `شرایط آب‌وهوایی ${climate} در ${city.name} می‌تواند میزان استفاده از سیستم گرمایشی را تغییر دهد. سرویس اصولی پکیج باید بر اساس وضعیت واقعی دستگاه و دستورالعمل سازنده انجام شود.`,
     ],
     'یخچال': [
-      `آب‌وهوای ${city.name} (${city.climate}) و نوسانات دمایی می‌تواند روی عملکرد یخچال تأثیر بگذارد و سرویس دوره‌ای آن را ضروری می‌کند.`,
-      `در ${city.name} با ${city.climate}، یخچال فریزر در تمام فصول سال در حال کار است و خرابی آن نیاز فوری به تعمیر دارد.`,
+      `یخچال در تمام طول سال باید دمای داخلی مناسبی را حفظ کند. در ${city.name} نیز بهتر است محل نصب دستگاه، فاصله از منابع گرما و وضعیت گردش هوا بررسی شود.`,
+      `در زمان عیب‌یابی یخچال در ${city.name}، دمای محیط، تهویه اطراف دستگاه و وضعیت لاستیک درب از موارد قابل بررسی هستند.`,
     ],
     'لباسشویی': [
-      `در ${city.name} با ${city.climate}، ماشین لباسشویی به دلیل سختی آب و نوسانات دمایی بیشتر تحت فشار قرار می‌گیرد.`,
-      `آب‌وهوای ${city.name} و کیفیت آب در این منطقه می‌تواند باعث رسوب‌گیری در ماشین لباسشویی شود و سرویس منظم را ضروری کند.`,
+      `برای عملکرد مناسب ماشین لباسشویی در ${city.name}، بررسی شلنگ‌های ورودی و خروجی آب، فیلتر تخلیه و تراز بودن دستگاه اهمیت دارد.`,
+      `در سرویس ماشین لباسشویی، وضعیت اتصالات آب، فیلتر پمپ و میزان بارگیری دستگاه باید بررسی شود. این موارد در زمان عیب‌یابی دستگاه‌های مورد استفاده در ${city.name} نیز اهمیت دارند.`,
     ],
     'ظرفشویی': [
-      `با توجه به ${city.climate} در ${city.name} و سختی آب منطقه، ماشین ظرفشویی نیازمند سرویس دوره‌ای و ضدعفونی است.`,
-      `در ${city.name}، آب‌وهوای ${city.climate} و کیفیت آب باعث رسوب‌گیری در ماشین ظرفشویی می‌شود که با سرویس منظم قابل جلوگیری است.`,
+      `در ماشین ظرفشویی، بررسی فیلتر، بازوهای آب‌پاش و مسیر تخلیه از مراحل مهم عیب‌یابی است. نوع آب مصرفی و میزان رسوب نیز باید هنگام بررسی دستگاه در نظر گرفته شود.`,
+      `برای حفظ عملکرد ماشین ظرفشویی در ${city.name}، تمیز کردن فیلترها و بررسی مسیر ورود و خروج آب اهمیت دارد. تشخیص رسوب‌گرفتگی باید با بررسی قطعات انجام شود.`,
     ],
     'تلویزیون': [
-      `در ${city.name} با ${city.climate}، نوسانات برق می‌تواند به برد تلویزیون آسیب بزند و استفاده از محافظ برق توصیه می‌شود.`,
-      `آب‌وهوای ${city.name} و نوسانات برق منطقه می‌تواند باعث خرابی تلویزیون شود و سرویس آن را ضروری کند.`,
+      `در عیب‌یابی تلویزیون در ${city.name}، وضعیت کابل برق، پریز، اتصالات تصویر و عملکرد دستگاه بررسی می‌شود. استفاده از محافظ برق استاندارد نیز می‌تواند به کاهش خطر آسیب ناشی از نوسانات برق کمک کند.`,
+      `مشکلات تصویر و صدا در تلویزیون می‌توانند علت‌های متفاوتی داشته باشند. بررسی اتصالات، منبع تغذیه و بردهای داخلی باید متناسب با نشانه‌های خرابی انجام شود.`,
     ],
     'مایکروویو': [
-      `در ${city.name} با ${city.climate}، مایکروویو به دلیل استفاده مکرر و نوسانات برق ممکن است نیاز به تعمیر داشته باشد.`,
-      `آب‌وهوای ${city.name} و نوسانات برق منطقه می‌تواند به مایکروویو آسیب بزند و تعمیر آن را ضروری کند.`,
+      `در زمان تعمیر مایکروویو در ${city.name}، بررسی پنل کنترل، درب، سیستم چرخش و مدارهای داخلی اهمیت دارد. باز کردن محفظه داخلی دستگاه باید توسط فرد متخصص انجام شود.`,
+      `اگر مایکروویو گرم نمی‌کند یا عملکرد غیرعادی دارد، علت مشکل باید توسط تعمیرکار بررسی شود. تعمیر بخش‌های ولتاژ بالای دستگاه برای افراد غیرمتخصص ایمن نیست.`,
     ],
     'جاروبرقی': [
-      `در ${city.name} با ${city.climate}، گرد و غبار بیشتر باعث می‌شود جاروبرقی بیشتر تحت فشار قرار بگیرد و سرویس منظم آن ضروری است.`,
-      `آب‌وهوای ${city.name} و گرد و غبار منطقه باعث می‌شود فیلتر جاروبرقی سریع‌تر مسدود شود و تعمیر و سرویس آن را ضروری می‌کند.`,
+      `برای عیب‌یابی جاروبرقی در ${city.name}، وضعیت فیلترها، کیسه یا مخزن، خرطومی و مسیر مکش باید بررسی شود. انسداد مسیر هوا می‌تواند عملکرد دستگاه را کاهش دهد.`,
+      `تمیز بودن فیلترها و باز بودن مسیر مکش در عملکرد جاروبرقی اهمیت دارد. هنگام تعمیر دستگاه در ${city.name}، وضعیت موتور و اتصالات نیز بررسی می‌شود.`,
     ],
   };
 
   const notes = climateApplianceMap[appliance.slug] || [
-    `آب‌وهوای ${city.name} (${city.climate}) می‌تواند روی عملکرد ${appliance.name} تأثیر بگذارد.`,
+    `در بررسی ${appliance.name} در ${city.name}، شرایط محیط نصب، نحوه استفاده و وضعیت قطعات دستگاه باید در کنار نشانه‌های خرابی در نظر گرفته شود.`,
   ];
+
   const index = hashString(appliance.slug + city.slug) % notes.length;
   return notes[index];
 }
 
-export function generateLevel3Faqs(appliance: Appliance, city: City): FaqItem[] {
-  const applianceIssues = appliance.commonIssues;
-  const issue1 = applianceIssues[0];
-  const issue2 = applianceIssues[1];
+export function generateLevel3Faqs(
+  appliance: Appliance,
+  city: City
+): FaqItem[] {
+  const issue1 = firstIssue(appliance);
+  const issue2 = secondIssue(appliance);
 
-  const applianceFaqs: FaqItem[] = [
+  return [
     {
       question: `هزینه تعمیر ${appliance.name} در ${city.name} چقدر است؟`,
-      answer: `هزینه تعمیر ${appliance.name} در ${city.name} بسته به نوع خرابی و قطعه مورد نیاز متغیر است. به طور کلی قیمت تعمیر ${appliance.name} در محدوده ${appliance.priceRange} است. پس از بررسی دستگاه توسط تکنسین، هزینه دقیق به شما اعلام می‌شود و بدون اطلاع قبلی هیچ هزینه‌ای دریافت نمی‌گردد.`,
+      answer: `هزینه تعمیر ${appliance.name} در ${city.name} به نوع خرابی، مدل دستگاه، نیاز به تعویض قطعه و دستمزد تعمیر بستگی دارد. بازه درج‌شده برای این دستگاه ${appliance.priceRange || 'پس از بررسی دستگاه مشخص می‌شود'} است. برای دریافت برآورد دقیق‌تر، مدل و نشانه‌های خرابی را هنگام تماس با شماره ${PHONE_NUMBER} اعلام کنید.`,
     },
     {
-      question: `چرا ${appliance.name} من در ${city.name} ${issue1.replace('عدم ', 'داشته و ') || 'خراب شده است'}؟`,
-      answer: `${issue1} یکی از رایج‌ترین مشکلات ${appliance.name} است که می‌تواند به دلایل مختلفی از جمله فرسودگی قطعات، نوسانات برق یا عدم سرویس دوره‌ای رخ دهد. تکنسین‌های ما در ${city.name} با بررسی دقیق علت مشکل را تشخیص داده و آن را برطرف می‌کنند.`,
+      question: `چرا ${appliance.name} دچار مشکل ${issue1} می‌شود؟`,
+      answer: `${issue1} می‌تواند علت‌های مختلفی داشته باشد و تشخیص قطعی آن به بررسی دستگاه وابسته است. وضعیت قطعات، اتصالات، نحوه استفاده و سابقه سرویس باید بررسی شوند. در برخی مدل‌ها نیز علت خرابی به ساختار فنی دستگاه بستگی دارد.`,
+    },
+    {
+      question: `آیا مشکل ${issue2} در ${appliance.name} قابل تعمیر است؟`,
+      answer: `در بسیاری از موارد امکان بررسی و تعمیر مشکل ${issue2} وجود دارد؛ اما تصمیم نهایی به علت خرابی، وضعیت قطعات و مدل دستگاه بستگی دارد. پیش از تعویض قطعه بهتر است امکان تعمیر آن توسط متخصص بررسی شود.`,
+    },
+    {
+      question: `چگونه در ${city.name} درخواست تعمیر ${appliance.name} ثبت کنم؟`,
+      answer: `برای ثبت درخواست تعمیر ${appliance.name} در ${city.name} با شماره ${PHONE_NUMBER} تماس بگیرید. بهتر است هنگام تماس، برند و مدل دستگاه، نشانه‌های خرابی و محدوده محل سکونت خود را اعلام کنید تا امکان بررسی و هماهنگی خدمات فراهم شود.`,
+    },
+    {
+      question: `آیا هزینه تعمیر قبل از شروع کار اعلام می‌شود؟`,
+      answer: `هزینه نهایی تعمیر پس از بررسی علت خرابی و مشخص شدن قطعات موردنیاز قابل تعیین است. پیش از تأیید تعمیر، درباره هزینه دستمزد و قطعات موردنیاز از تعمیرکار سؤال کنید و با اطلاع از مبلغ، تصمیم بگیرید.`,
     },
   ];
-
-  const localFaqs: FaqItem[] = [
-    {
-      question: `آیا تعمیرکار ${appliance.name} در ${city.name} همان روز اعزام می‌شود؟`,
-      answer: `بله، ${SITE_NAME} در ${city.name} خدمات امداد همان روز ارائه می‌دهد. با تماس با شماره ${PHONE_NUMBER}، تکنسین نزدیک‌ترین به محل شما در ${city.name} در کمترین زمان ممکن اعزام می‌شود. در محله‌های ${city.neighborhoods.slice(0, 2).join(' و ')} و سایر مناطق ${city.name} زمان رسیدن کمتر از ۲ ساعت است.`,
-    },
-    {
-      question: `تعمیر ${appliance.name} در ${city.name} چه ضمانتی دارد؟`,
-      answer: `تمام خدمات تعمیر ${appliance.name} در ${city.name} توسط ${SITE_NAME} با ضمانت قطعات و خدمات ارائه می‌شود. در صورت بروز مجدد مشکل در دوره ضمانت، تکنسین به صورت رایگان به محل شما در ${city.name} اعزام می‌شود و مشکل را برطرف می‌کند. رضایت مشتری در ${city.name} اولویت ماست.`,
-    },
-  ];
-
-  return [...applianceFaqs, ...localFaqs];
 }
 
-export function generateLevel3MetaTitle(appliance: Appliance, city: City): string {
-  return `تعمیر ${appliance.name} در ${city.name} | امداد فوری ${PHONE_NUMBER} | ${SITE_NAME}`;
+export function generateLevel3MetaTitle(
+  appliance: Appliance,
+  city: City
+): string {
+  return `تعمیر ${appliance.name} در ${city.name} | ${SITE_NAME}`;
 }
 
-export function generateLevel3MetaDescription(appliance: Appliance, city: City): string {
-  return `تعمیر ${appliance.name} در ${city.name} توسط تکنسین‌های متخصص ${SITE_NAME}. تعمیر فوری برندهای ${appliance.brands.slice(0, 3).join('، ')} با قطعات اصل و ضمانت. تماس: ${PHONE_NUMBER}`;
+export function generateLevel3MetaDescription(
+  appliance: Appliance,
+  city: City
+): string {
+  return `درخواست تعمیر ${appliance.name} در ${city.name}. بررسی خرابی، برندهای قابل پشتیبانی و برآورد هزینه تعمیر. تماس و ثبت درخواست: ${PHONE_NUMBER}`;
 }
 
-export function generateLevel3Canonical(appliance: Appliance, city: City): string {
+export function generateLevel3Canonical(
+  appliance: Appliance,
+  city: City
+): string {
   return `${SITE_URL}/تعمیرات/لوازم-خانگی/${appliance.slug}/${city.slug}/`;
 }
 
 // --- Schema generators ---
 
-export function generateServiceSchema(appliance: Appliance, city: City, imageUrl: string): object {
+export function generateServiceSchema(
+  appliance: Appliance,
+  city: City,
+  imageUrl: string
+): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: `تعمیر ${appliance.name} در ${city.name}`,
     serviceType: `تعمیر ${appliance.name}`,
     provider: {
-      '@type': 'LocalBusiness',
+      '@type': 'Organization',
       name: SITE_NAME,
+      url: SITE_URL,
       telephone: PHONE_INTL,
-      address: {
-        '@type': 'PostalAddress',
-        addressRegion: 'سمنان',
-        addressCountry: 'IR',
-      },
-      areaServed: {
-        '@type': 'City',
-        name: city.name,
-      },
     },
     areaServed: {
       '@type': 'City',
       name: city.name,
+      containedInPlace: {
+        '@type': 'AdministrativeArea',
+        name: 'استان سمنان',
+      },
     },
     description: generateLevel3MetaDescription(appliance, city),
-    image: imageUrl,
-    offers: {
-      '@type': 'Offer',
-      priceRange: appliance.priceRange,
-      availability: 'https://schema.org/InStock',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '127',
-    },
+    ...(imageUrl ? { image: imageUrl } : {}),
   };
 }
 
@@ -169,40 +210,30 @@ export function generateFAQSchema(faqs: FaqItem[]): object {
 }
 
 export function generateLocalBusinessSchema(city?: City): object {
-  const base: any = {
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: SITE_NAME,
+    url: SITE_URL,
     image: `${SITE_URL}/og-default.webp`,
     telephone: PHONE_INTL,
-    address: {
-      '@type': 'PostalAddress',
-      addressRegion: 'سمنان',
-      addressCountry: 'IR',
-    },
-    areaServed: 'استان سمنان',
-    url: SITE_URL,
-    openingHours: 'Mo-Su 00:00-23:59',
-    priceRange: '$',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '2500',
-    },
+    areaServed: city
+      ? {
+          '@type': 'City',
+          name: city.name,
+        }
+      : {
+          '@type': 'AdministrativeArea',
+          name: 'استان سمنان',
+        },
   };
-  if (city) {
-    base.areaServed = [{ '@type': 'City', name: city.name }];
-    base.address = {
-      '@type': 'PostalAddress',
-      addressLocality: city.name,
-      addressRegion: 'سمنان',
-      addressCountry: 'IR',
-    };
-  }
-  return base;
+
+  return schema;
 }
 
-export function generateBreadcrumbSchema(items: { name: string; url: string }[]): object {
+export function generateBreadcrumbSchema(
+  items: { name: string; url: string }[]
+): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -215,116 +246,146 @@ export function generateBreadcrumbSchema(items: { name: string; url: string }[])
   };
 }
 
-export function generateDirectAnswerAppliance(appliance: Appliance, city: City): string {
-  const neighborhoods = city.neighborhoods.slice(0, 3).join('، ');
-  return `تعمیر ${appliance.name} در ${city.name} معمولاً بین ۴۵ تا ۹۰ دقیقه زمان می‌برد و هزینه آن از ${appliance.priceRange} شروع می‌شود. تکنسین آقای تعمیر در ${city.name} و محله‌های ${neighborhoods} به‌صورت حضوری و با گارانتی ۶ ماهه خدمات ارائه می‌دهد.`;
+// --- Direct answers ---
+
+export function generateDirectAnswerAppliance(
+  appliance: Appliance,
+  city: City
+): string {
+  const neighborhoods = cityNeighborhoods(city, 3);
+  const issue = firstIssue(appliance);
+
+  return `برای تعمیر ${appliance.name} در ${city.name} ابتدا باید علت خرابی، مدل دستگاه و وضعیت قطعات بررسی شود. مشکلاتی مانند ${issue} از موارد قابل بررسی هستند. ساکنان مناطقی مانند ${neighborhoods} می‌توانند برای ثبت درخواست و هماهنگی خدمات با شماره ${PHONE_NUMBER} تماس بگیرند. هزینه تعمیر پس از بررسی دستگاه مشخص می‌شود.`;
 }
 
 export function generateDirectAnswerTowTruck(city: City): string {
-  return `خودروبر و امداد خودرو در ${city.name} به‌صورت شبانه‌روزی و با جرثقیل تحت مدیریت آقای ابراهیم همتی انجام می‌شود. میانگین زمان رسیدن به محل در ${city.name} کمتر از ۴۵ دقیقه است.`;
+  return `برای دریافت اطلاعات درباره خدمات خودروبر و امداد خودرو در ${city.name}، می‌توانید با شماره ${PHONE_NUMBER} تماس بگیرید و نوع خودرو، محل فعلی و مقصد موردنظر را اعلام کنید. امکان ارائه خدمت و هزینه آن باید بر اساس موقعیت، نوع خودرو و شرایط حمل بررسی و هماهنگ شود.`;
 }
 
 // --- Helpers ---
 
 export function hashString(str: string): number {
   let hash = 0;
+
   for (let i = 0; i < str.length; i++) {
     const char = str.charCodeAt(i);
     hash = ((hash << 5) - hash) + char;
     hash = hash & hash;
   }
+
   return Math.abs(hash);
 }
 
-export function generateContentBody(appliance: Appliance, city: City): { heading: string; paragraphs: string[] }[] {
+export function generateContentBody(
+  appliance: Appliance,
+  city: City
+): { heading: string; paragraphs: string[] }[] {
   const sections: { heading: string; paragraphs: string[] }[] = [];
+
+  const issues = (appliance.commonIssues || []).filter(Boolean);
+  const brands = (appliance.brands || []).filter(Boolean);
+  const issue1 = issues[0] || `اختلال در عملکرد ${appliance.name}`;
+  const issue2 = issues[1] || issue1;
+  const neighborhoods = cityNeighborhoods(city, 4);
 
   // Section 1: Common issues
   sections.push({
-    heading: `شایع‌ترین مشکلات ${appliance.name} در ${city.name} چیست؟`,
+    heading: `شایع‌ترین مشکلات ${appliance.name} چیست؟`,
     paragraphs: [
-      `در ${city.name}، ${appliance.name} به دلایلی مانند ${city.climate} و شرایط محیطی، با مشکلات مختلفی مواجه می‌شود. شناخت این مشکلات کمک می‌کند تا در زمان بروز خرابی، سریع‌تر اقدام کنید. در ادامه به رایج‌ترین عیوب ${appliance.name} در ${city.name} اشاره می‌کنیم.`,
-      appliance.commonIssues.map((issue, i) => `${i + 1}. ${issue} در ${city.name}`).join('\n\n'),
-      `برای رفع هر یک از این مشکلات، تیم متخصص ${SITE_NAME} در ${city.name} آماده اعزام است. کافیست با شماره ${PHONE_NUMBER} تماس بگیرید تا تکنسین نزدیک‌ترین به محل شما در ${city.name} اعزام شود.`,
+      `برای عیب‌یابی ${appliance.name} در ${city.name} باید نشانه‌های خرابی، مدل دستگاه و شرایط استفاده بررسی شود. برخی ایرادها به قطعات مکانیکی مربوط هستند و برخی دیگر ممکن است از اتصالات یا بخش‌های الکترونیکی ناشی شوند.`,
+      issues.length
+        ? issues.map((issue, i) => `${i + 1}. ${issue}`).join('\n\n')
+        : `مشکلات احتمالی ${appliance.name} باید بر اساس نشانه‌های دستگاه و نظر تعمیرکار بررسی شوند.`,
+      `اگر دستگاه شما دچار اختلال شده است، می‌توانید با شماره ${PHONE_NUMBER} تماس بگیرید و نشانه‌های خرابی را برای ثبت درخواست تعمیر در ${city.name} اعلام کنید.`,
     ],
   });
 
   // Section 2: Brands
   sections.push({
-    heading: `کدام برندهای ${appliance.name} در ${city.name} تعمیر می‌شوند؟`,
+    heading: `تعمیر کدام برندهای ${appliance.name} در ${city.name} قابل بررسی است؟`,
     paragraphs: [
-      `تکنسین‌های ما در ${city.name} در تعمیر تمام برندهای ${appliance.name} تخصص دارند. از برندهای ${appliance.brands.slice(0, 4).join('، ')} گرفته تا برندهای ${appliance.brands.slice(4).join(' و ')}، تیم ما با قطعات اصل و دانش فنی روز، هر خرابی را برطرف می‌کند.`,
-      `با توجه به اینکه ${city.name} شهری با جمعیت ${city.population} نفر است و لوازم خانگی برندهای مختلفی در آن استفاده می‌شود، تکنسین‌های ما با تجربه تعمیر بیش از هزاران دستگاه از برندهای مختلف، آماده ارائه بهترین خدمات در ${city.name} هستند.`,
+      brands.length
+        ? `برندهای قابل بررسی برای تعمیر ${appliance.name} شامل ${joinList(brands.slice(0, 4))} هستند. نوع قطعه و روش تعمیر در هر برند ممکن است با توجه به مدل و سال ساخت متفاوت باشد.`
+        : `روش تعمیر ${appliance.name} به مدل، ساختار فنی و نوع خرابی دستگاه بستگی دارد. برای بررسی امکان تعمیر، مدل دقیق دستگاه را اعلام کنید.`,
+      `برای جلوگیری از تعویض غیرضروری قطعات، بهتر است ابتدا علت اصلی خرابی مشخص شود. در زمان ثبت درخواست، برند و مدل دستگاه را اعلام کنید تا بررسی اولیه دقیق‌تر انجام شود.`,
     ],
   });
 
-  // Section 3: Climate-specific section
+  // Section 3: Climate and maintenance
   sections.push({
-    heading: `آب‌وهوای ${city.name} چه تأثیری بر عملکرد ${appliance.name} دارد؟`,
+    heading: `شرایط محیطی ${city.name} چه ارتباطی با نگهداری ${appliance.name} دارد؟`,
     paragraphs: [
       generateClimateNote(appliance, city),
-      `ساکنین محله‌های ${city.neighborhoods.slice(0, 4).join('، ')} در ${city.name} بیشتر با مشکلات مربوط به ${appliance.commonIssues[0]} و ${appliance.commonIssues[1]} مواجه می‌شوند. دلیل اصلی این است که ${city.climate} باعث می‌شود ${appliance.name} با فشار بیشتری کار کند و قطعات آن سریع‌تر فرسوده شوند.`,
-      `توصیه می‌کنیم ساکنین ${city.name} حداقل هر ۶ ماه یک‌بار ${appliance.name} خود را سرویس کنند تا از خرابی‌های ناگهانی جلوگیری شود. برای رزرو سرویس دوره‌ای در ${city.name} با شماره ${PHONE_NUMBER} تماس بگیرید.`,
+      `در زمان بررسی ${appliance.name} در ${city.name}، محل نصب، نحوه استفاده و شرایط نگهداری دستگاه اهمیت دارند. نشانه‌هایی مانند ${issue1} و ${issue2} باید جداگانه بررسی شوند و نمی‌توان بدون عیب‌یابی، علت آن‌ها را صرفاً به آب‌وهوا نسبت داد.`,
+      `رعایت دستورالعمل سازنده، تمیزکاری بخش‌های قابل دسترس و استفاده صحیح از دستگاه می‌تواند به نگهداری بهتر آن کمک کند. سرویس دوره‌ای نیز باید متناسب با نوع دستگاه و توصیه سازنده انجام شود.`,
     ],
   });
 
   // Section 4: Price
   sections.push({
-    heading: `هزینه تعمیر ${appliance.name} در ${city.name} چقدر است؟`,
+    heading: `هزینه تعمیر ${appliance.name} در ${city.name} چگونه محاسبه می‌شود؟`,
     paragraphs: [
-      `قیمت تعمیر ${appliance.name} در ${city.name} شامل هزینه بازدید، دستمزد تکنسین و قیمت قطعات است. به طور کلی هزینه تعمیر ${appliance.name} در محدوده ${appliance.priceRange} متغیر است. هزینه بازدید در صورت انجام تعمیر رایگان است.`,
-      `در ${city.name}، برخلاف شهرهای بزرگ، هزینه تعمیر ${appliance.name} منصفانه‌تر است و ${SITE_NAME} با ارائه قیمت رقابتی، تلاش می‌کند خدمات باکیفیت را در دسترس همه ساکنین ${city.name} قرار دهد. پس از بررسی دستگاه، فاکتور دقیق به شما ارائه می‌شود.`,
+      `هزینه تعمیر ${appliance.name} به نوع خرابی، زمان موردنیاز برای تعمیر، دستمزد و قیمت قطعات احتمالی بستگی دارد. بازه قیمت درج‌شده برای این دستگاه ${appliance.priceRange || 'پس از بررسی مشخص می‌شود'} است و لزوماً برای همه مدل‌ها و خرابی‌ها یکسان نیست.`,
+      `برای دریافت برآورد قابل اتکا، ابتدا باید نشانه‌های خرابی و مدل دستگاه مشخص شود. پیش از شروع کار، درباره هزینه نهایی و قطعات موردنیاز سؤال کنید و پس از اطلاع از مبلغ، تعمیر را تأیید کنید.`,
     ],
   });
 
   // Section 5: Process
   sections.push({
-    heading: `مراحل تعمیر ${appliance.name} در ${city.name} چگونه است؟`,
+    heading: `مراحل ثبت درخواست تعمیر ${appliance.name} در ${city.name}`,
     paragraphs: [
-      `1. تماس و ثبت درخواست: با تماس به ${PHONE_NUMBER}، درخواست تعمیر ${appliance.name} در ${city.name} را ثبت کنید. اپراتور ما نزدیک‌ترین تکنسین به محل شما در ${city.name} را پیدا می‌کند.`,
-      `2. اعزام تکنسین: تکنسین ما در کمترین زمان ممکن (معمولاً کمتر از ۲ ساعت در ${city.name}) به منزل شما اعزام می‌شود و ${appliance.name} را بررسی می‌کند.`,
-      `3. تشخیص و اعلام هزینه: تکنسین پس از بررسی دقیق ${appliance.name}، علت خرابی را به شما اعلام کرده و هزینه تعمیر را به شفاف‌ترین شکل ممکن پیش از شروع کار ارائه می‌دهد.`,
-      `4. تعمیر و ضمانت: پس از تأیید شما، تعمیر ${appliance.name} با قطعات اصل انجام می‌شود و کارت ضمانت به شما داده می‌شود. در صورت بروز مجدد مشکل در ${city.name}، تکنسین به صورت رایگان اعزام می‌شود.`,
+      `۱. ثبت درخواست: با شماره ${PHONE_NUMBER} تماس بگیرید و درخواست تعمیر ${appliance.name} در ${city.name} را مطرح کنید.`,
+      `۲. اعلام مشخصات: برند، مدل دستگاه، نشانه‌های خرابی و محدوده محل سکونت خود مانند ${neighborhoods} را اعلام کنید.`,
+      `۳. بررسی و عیب‌یابی: علت خرابی و امکان تعمیر دستگاه باید توسط تعمیرکار بررسی شود.`,
+      `۴. اعلام هزینه: پیش از شروع تعمیر، درباره دستمزد و هزینه قطعات موردنیاز اطلاعات بگیرید و پس از تأیید خودتان ادامه کار را هماهنگ کنید.`,
     ],
   });
 
-  // Section 6: Review
+  // Section 6: Practical guidance
   sections.push({
-    heading: `مشتریان ${SITE_NAME} در ${city.name} چه نظری دارند؟`,
+    heading: `پیش از تماس برای تعمیر ${appliance.name} چه اطلاعاتی آماده کنیم؟`,
     paragraphs: [
-      `${city.localReview.customerName} از ساکنین ${city.name} می‌گوید: «${city.localReview.text}» — امتیاز: ${city.localReview.rating} از ۵`,
-      `مشتریان ما در ${city.name} رضایت بالایی از خدمات تعمیر ${appliance.name} دارند. با امتیاز میانگین ۴.۸ از ۵، ${SITE_NAME} یکی از معتبرترین مراکز تعمیر لوازم خانگی در ${city.name} است.`,
+      `برای پیگیری سریع‌تر درخواست در ${city.name}، نام برند، مدل دستگاه، مدت زمان بروز مشکل و نشانه‌های قابل مشاهده را آماده کنید. توضیح دهید که دستگاه کاملاً از کار افتاده یا هنوز بخشی از عملکرد آن فعال است.`,
+      `اگر دستگاه صدای غیرعادی، بوی سوختگی، نشتی آب یا مشکل برقی دارد، از ادامه استفاده خودداری کنید و موضوع را هنگام تماس اعلام کنید. در صورت مشاهده خطر برق‌گرفتگی یا دود، دستگاه را تنها در صورتی که ایمن است از برق جدا کنید.`,
+      `برای هماهنگی و دریافت اطلاعات بیشتر درباره تعمیر ${appliance.name} در ${city.name} با شماره ${PHONE_NUMBER} تماس بگیرید.`,
     ],
   });
 
   return sections;
 }
 
+// --- Appliance and City hub content ---
+
 export function generateApplianceHubIntro(appliance: Appliance): string {
-  return `${appliance.uniqueIntro} در استان سمنان، ${SITE_NAME} با تیمی از متخصصین حرفه‌ای، خدمات تعمیر ${appliance.name} را در تمام ۲۲ شهر استان ارائه می‌دهد. خرابی ${appliance.name} می‌تواند زندگی روزمره شما را به شدت مختل کند و به همین دلیل ما خدمات امداد فوری در همان روز را در تمام مناطق استان سمنان ارائه می‌دهیم.`;
+  return `${cleanText(appliance.uniqueIntro || '')} خدمات تعمیر ${appliance.name} در استان سمنان به نوع دستگاه، مدل، برند و علت خرابی بستگی دارد. برای بررسی مشکلات دستگاه و ثبت درخواست، می‌توانید با ${SITE_NAME} از طریق شماره ${PHONE_NUMBER} تماس بگیرید. پیش از انتخاب روش تعمیر، عیب‌یابی و برآورد هزینه اهمیت دارد.`;
 }
 
 export function generateCityHubIntro(city: City): string {
-  return `شهر ${city.name} با جمعیت ${city.population} نفر و محله‌های متعددی مانند ${city.neighborhoods.slice(0, 5).join('، ')}، یکی از مهم‌ترین مناطق تحت پوشش ${SITE_NAME} است. ${city.callout}. آب‌وهوای ${city.name} (${city.climate}) باعث می‌شود لوازم خانگی در این منطقه با چالش‌های خاصی مواجه شوند و به سرویس منظم و تعمیر حرفه‌ای نیاز داشته باشند. تیم تخصصی ما در ${city.name} آماده ارائه خدمات تعمیر تمام انواع لوازم خانگی با قطعات اصل و ضمانت است.`;
+  return `ساکنان ${city.name} می‌توانند برای دریافت اطلاعات و ثبت درخواست تعمیر لوازم خانگی با ${SITE_NAME} تماس بگیرند. مناطقی مانند ${cityNeighborhoods(city, 5)} در معرفی محدوده خدمات این شهر قابل بررسی هستند. ${cleanText(city.callout || '')} نوع خدمات، امکان هماهنگی و هزینه تعمیر به نوع دستگاه، مدل و محل درخواست بستگی دارد. برای پیگیری خدمات در ${city.name} با شماره ${PHONE_NUMBER} تماس بگیرید.`;
 }
 
-export function generateApplianceHubFaqs(appliance: Appliance): FaqItem[] {
+export function generateApplianceHubFaqs(
+  appliance: Appliance
+): FaqItem[] {
+  const brands = joinList(safeList(appliance.brands, 10));
+  const issue = firstIssue(appliance);
+
   return [
     {
-      question: `تعمیر ${appliance.name} چه مدت طول می‌کشد؟`,
-      answer: `زمان تعمیر ${appliance.name} بسته به نوع خرابی متفاوت است. تعمیرات ساده معمولاً ۱ تا ۲ ساعت طول می‌کشد، اما در مواردی که نیاز به سفارش قطعه باشد، ممکن است تا ۲۴ ساعت زمان نیاز باشد. تکنسین‌های ما در تمام شهرهای استان سمنان آماده ارائه خدمات سریع هستند.`,
+      question: `تعمیر ${appliance.name} چقدر زمان می‌برد؟`,
+      answer: `مدت زمان تعمیر ${appliance.name} به نوع خرابی، دسترسی به قطعه و مدل دستگاه بستگی دارد. برخی ایرادها با بررسی و تعمیر محدود برطرف می‌شوند، اما مشکلات پیچیده‌تر ممکن است به زمان بیشتری نیاز داشته باشند.`,
     },
     {
       question: `هزینه تعمیر ${appliance.name} چقدر است؟`,
-      answer: `هزینه تعمیر ${appliance.name} در محدوده ${appliance.priceRange} متغیر است. هزینه دقیق پس از بررسی دستگاه توسط تکنسین اعلام می‌شود. هزینه بازدید در صورت انجام تعمیر رایگان است.`,
+      answer: `هزینه تعمیر ${appliance.name} با توجه به نوع خرابی، دستمزد و قطعات احتمالی تعیین می‌شود. بازه قیمت اعلام‌شده برای این دستگاه ${appliance.priceRange || 'پس از بررسی مشخص می‌شود'} است. مبلغ نهایی باید پس از عیب‌یابی اعلام شود.`,
     },
     {
-      question: `کدام برندهای ${appliance.name} را تعمیر می‌کنید؟`,
-      answer: `ما تمام برندهای ${appliance.name} از جمله ${appliance.brands.join('، ')} را تعمیر می‌کنیم. تکنسین‌های ما در تعمیر برندهای ایرانی و خارجی تخصص کامل دارند.`,
+      question: `کدام برندهای ${appliance.name} قابل تعمیر هستند؟`,
+      answer: `برندهای ${brands} از جمله برندهای قابل بررسی هستند. امکان تعمیر هر مدل به وضعیت دستگاه، موجود بودن قطعه و ساختار فنی آن بستگی دارد.`,
     },
     {
-      question: `آیا تعمیر ${appliance.name} ضمانت دارد؟`,
-      answer: `بله، تمام خدمات تعمیر ${appliance.name} با ضمانت قطعات و خدمات ارائه می‌شود. در صورت بروز مجدد مشکل در دوره ضمانت، تکنسین به صورت رایگان اعزام می‌شود.`,
+      question: `برای تعمیر ${appliance.name} چه اطلاعاتی لازم است؟`,
+      answer: `بهتر است برند، مدل دستگاه و نشانه‌های خرابی مانند ${issue} را هنگام ثبت درخواست اعلام کنید. این اطلاعات به بررسی اولیه و هماهنگی بهتر کمک می‌کند.`,
     },
   ];
 }
@@ -332,20 +393,20 @@ export function generateApplianceHubFaqs(appliance: Appliance): FaqItem[] {
 export function generateCityHubFaqs(city: City): FaqItem[] {
   return [
     {
-      question: `آیا خدمات تعمیر لوازم خانگی در ${city.name} همان روز ارائه می‌شود؟`,
-      answer: `بله، ${SITE_NAME} در ${city.name} خدمات امداد همان روز را ارائه می‌دهد. با تماس با شماره ${PHONE_NUMBER}، تکنسین نزدیک‌ترین به محل شما در ${city.name} در کمترین زمان اعزام می‌شود.`,
+      question: `چگونه در ${city.name} درخواست تعمیر لوازم خانگی ثبت کنم؟`,
+      answer: `برای ثبت درخواست تعمیر لوازم خانگی در ${city.name} با شماره ${PHONE_NUMBER} تماس بگیرید. نوع دستگاه، برند، مدل و نشانه‌های خرابی را اعلام کنید تا امکان بررسی و هماهنگی خدمات مشخص شود.`,
     },
     {
-      question: `تعمیر کدام لوازم خانگی در ${city.name} بیشتر تقاضا دارد؟`,
-      answer: `در ${city.name} با توجه به ${city.climate}، تعمیر کولر گازی در تابستان و پکیج در زمستان بیشترین تقاضا را دارد. همچنین تعمیر یخچال و ماشین لباسشویی در تمام فصول سال پرتقاضاست.`,
+      question: `تعمیر کدام لوازم خانگی در ${city.name} قابل پیگیری است؟`,
+      answer: `برای دریافت اطلاعات درباره تعمیر یخچال، لباسشویی، ظرفشویی، کولر گازی، پکیج، تلویزیون، مایکروویو و جاروبرقی در ${city.name} می‌توانید با ${SITE_NAME} تماس بگیرید.`,
     },
     {
-      question: `هزینه بازدید تعمیرکار در ${city.name} چقدر است؟`,
-      answer: `هزینه بازدید در ${city.name} در صورت انجام تعمیر رایگان است. در صورتی که تعمیر انجام نشود، هزینه بازدید نمادین دریافت می‌شود. برای اطلاع از هزینه دقیق با ${PHONE_NUMBER} تماس بگیرید.`,
+      question: `هزینه تعمیرکار در ${city.name} چقدر است؟`,
+      answer: `هزینه تعمیر در ${city.name} به نوع دستگاه، علت خرابی، دستمزد و قطعات احتمالی بستگی دارد. برای اطلاع از هزینه بازدید و تعمیر، پیش از ثبت نهایی درخواست با شماره ${PHONE_NUMBER} تماس بگیرید.`,
     },
     {
-      question: `آیا در محله‌های دور ${city.name} هم خدمات ارائه می‌دهید؟`,
-      answer: `بله، تیم سیار ما تمام محله‌های ${city.name} از جمله ${city.neighborhoods.slice(0, 3).join('، ')} را تحت پوشش دارد. حتی در مناطق دورتر ${city.name} نیز تکنسین اعزام می‌شود.`,
+      question: `آیا محله‌های مختلف ${city.name} تحت پوشش خدمات هستند؟`,
+      answer: `برای بررسی امکان ارائه خدمات در محله‌های ${cityNeighborhoods(city, 3)} و سایر مناطق ${city.name}، محدوده دقیق محل سکونت را هنگام تماس با شماره ${PHONE_NUMBER} اعلام کنید.`,
     },
   ];
 }
