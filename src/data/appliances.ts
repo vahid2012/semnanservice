@@ -1,3 +1,4 @@
+
 export interface Appliance {
   slug: string;
   slugEn: string;
@@ -244,7 +245,6 @@ export const appliances: Appliance[] = [
       'فیلیپس',
       'پاناسونیک',
       'بوش',
-',
       'آاگ',
     ],
     uniqueIntro:
