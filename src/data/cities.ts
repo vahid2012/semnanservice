@@ -30,6 +30,7 @@ const emptyReview = {
   date: '',
 };
 
+// All listed cities are confirmed service areas; keep their landing pages eligible for indexing.
 export const cities: City[] = [
   {
     slug: 'سمنان',

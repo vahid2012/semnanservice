@@ -1,0 +1,26 @@
+# Allow search crawlers to discover public pages.
+User-agent: *
+Allow: /
+
+# OpenAI search and user-initiated retrieval
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic search and user-initiated retrieval
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity search and user-initiated retrieval
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+Sitemap: https://semnan-service.ir/sitemap-index.xml
