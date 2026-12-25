@@ -11,14 +11,6 @@ export default defineConfig({
         defaultLocale: 'fa',
         locales: { fa: 'fa-IR' },
       },
-      filter: (page) => {
-        const decoded = decodeURIComponent(page);
-        // Exclude city-level programmatic pages until each has verified, unique local content.
-        if (/\/خودروبر\/[^/]+\/?$/.test(decoded)) return false;
-        if (/\/ضایعات\/عمده\/[^/]+\/?$/.test(decoded)) return false;
-        if (/\/تعمیرات\/لوازم-خانگی\/[^/]+\/[^/]+\/?$/.test(decoded)) return false;
-        return true;
-      },
     }),
   ],
   build: {
