@@ -2,10 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const NOINDEX_CITY_SLUGS = [
-  'سردخانه', 'میامی', 'کلاته-خیرآباد', 'دیهیم', 'امیریه',
-  'رودبار', 'فولادمحله', 'لائلرود', 'بیارجمند', 'ژرژی',
-];
+
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,10 +16,10 @@ export default defineConfig({
       filter: (page) => {
         const decoded = decodeURIComponent(page);
         for (const slug of NOINDEX_CITY_SLUGS) {
-          if (decoded.includes(`/خودروبر/${slug}/`)) return false;
-          if (decoded.includes(`/ضایعات/عمده/${slug}/`)) return false;
-          if (decoded.includes(`/${slug}/`) && decoded.includes('/تعمیرات/لوازم-خانگی/')) return false;
-        }
+          // Exclude all city-level programmatic pages until each has verified, unique local content.
+        if (/\/خودروبر\/[^/]+\/?$/.test(decoded)) return false;
+        if (/\/ضایعات\/عمده\/[^/]+\/?$/.test(decoded)) return false;
+        if (/\/تعمیرات\/لوازم-خانگی\/[^/]+\/[^/]+\/?$/.test(decoded)) return false;
         return true;
       },
     }),
