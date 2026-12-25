@@ -30,6 +30,7 @@ const emptyReview = {
   date: '',
 };
 
+// City landing pages stay out of search until each location has verified local details and first-hand service evidence.
 export const cities: City[] = [
   {
     slug: 'سمنان',
@@ -44,7 +45,7 @@ export const cities: City[] = [
     callout: 'برای ثبت درخواست تعمیر لوازم خانگی در سمنان، ابتدا نوع دستگاه و مشکل آن را با مرکز تماس مطرح کنید.',
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'شاهرود',
@@ -59,7 +60,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'گرمسار',
@@ -74,7 +75,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'دامغان',
@@ -89,7 +90,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'مهدی-شهر',
@@ -104,7 +105,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'ایوانکی',
@@ -119,7 +120,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'سردخانه',
@@ -134,7 +135,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'شهمیرزاد',
@@ -149,7 +150,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'آرادان',
@@ -164,7 +165,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'بسطام',
@@ -179,7 +180,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'میامی',
@@ -194,7 +195,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'کلاته-خیرآباد',
@@ -209,7 +210,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'دیهیم',
@@ -224,7 +225,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'امیریه',
@@ -239,7 +240,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'سرخه',
@@ -254,7 +255,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'رودبار',
@@ -269,7 +270,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'فولادمحله',
@@ -284,7 +285,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'لائلرود',
@@ -299,7 +300,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'بیارجمند',
@@ -314,7 +315,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'ژرژی',
@@ -329,7 +330,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'سبزوار',
@@ -344,7 +345,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'نیشابور',
@@ -359,7 +360,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
 ];
 
