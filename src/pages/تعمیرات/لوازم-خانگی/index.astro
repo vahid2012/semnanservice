@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { cities } from '../../../data/cities';
+import { getIndexedCities } from '../../../data/cities';
 import { appliances } from '../../../data/appliances';
 import {
   PHONE_NUMBER,
@@ -157,10 +157,10 @@ const ogImage = `${SITE_URL}/images/featured/appliance-hub-pillar.webp`;
   </ul>
 
   <h2>شهرهای تحت پوشش در استان سمنان</h2>
-  <p>{SITE_NAME} در تمام ۲۲ شهر استان سمنان خدمات تعمیر لوازم خانگی ارائه می‌دهد. در هر شهر، تکنسین‌های نزدیک به شما اعزام می‌شوند تا در کمترین زمان ممکن مشکل شما را برطرف کنند:</p>
+  <p>{SITE_NAME} در شهرهای منتخب استان سمنان خدمات تعمیر لوازم خانگی ارائه می‌دهد. در هر شهر، تکنسین‌های نزدیک به شما اعزام می‌شوند تا در کمترین زمان ممکن مشکل شما را برطرف کنند:</p>
 
   <div class="card-grid">
-    {cities.map((city) => (
+    {getIndexedCities().map((city) => (
       <div class="card">
         <h3><a href={`/تعمیرات/لوازم-خانگی/${city.slug}/`}>تعمیر لوازم خانگی در {city.name}</a></h3>
         <p>{city.callout}</p>
