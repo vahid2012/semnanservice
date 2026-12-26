@@ -12,7 +12,7 @@ import {
 } from '../../../utils/content';
 
 export async function getStaticPaths() {
-  return cities.map((city) => ({
+  return cities.filter((city) => city.indexed).map((city) => ({
     params: { city: city.slug },
     props: { city },
   }));
