@@ -134,7 +134,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'شهمیرزاد',
@@ -344,7 +344,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
   {
     slug: 'نیشابور',
@@ -359,7 +359,7 @@ export const cities: City[] = [
     callout: defaultCallout,
     distanceFromSemnan: '',
     region: '',
-    indexed: true,
+    indexed: false,
   },
 ];
 
