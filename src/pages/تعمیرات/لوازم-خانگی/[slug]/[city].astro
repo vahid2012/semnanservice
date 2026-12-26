@@ -22,7 +22,7 @@ import {
 export async function getStaticPaths() {
   const paths: any[] = [];
   for (const appliance of appliances) {
-    for (const city of cities.filter((item) => item.indexed)) {
+    for (const city of cities) {
       paths.push({
         params: { slug: appliance.slug, city: city.slug },
         props: { appliance, city },
