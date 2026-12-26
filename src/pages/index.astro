@@ -1,7 +1,7 @@
 
 ---
 import Layout from '../layouts/Layout.astro';
-import { cities } from '../data/cities';
+import { cities, getIndexedCities } from '../data/cities';
 import { appliances } from '../data/appliances';
 import {
   PHONE_NUMBER,
@@ -14,7 +14,7 @@ const schemas = [generateLocalBusinessSchema()];
 const ogImage = `${SITE_URL}/images/og-homepage.webp`;
 
 const applianceCount = appliances.length;
-const cityCount = cities.length;
+const cityCount = getIndexedCities().length;
 
 const applianceServices = [
   {
@@ -267,7 +267,7 @@ const benefits = [
       </div>
 
       <div class="cities-grid">
-        {cities.map((city) => (
+        {getIndexedCities().map((city) => (
           <a
             href={`/تعمیرات/لوازم-خانگی/${city.slug}/`}
             class="city-card"

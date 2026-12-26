@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const NOINDEX_CITY_SLUGS = [
-  'سردخانه', 'میامی', 'کلاته-خیرآباد', 'دیهیم', 'امیریه',
-  'رودبار', 'فولادمحله', 'لائلرود', 'بیارجمند', 'ژرژی',
+  'سردخانه', 'سبزوار', 'نیشابور', 'کلاته-خیرآباد', 'دیهیم',
+  'رودبار', 'فولادمحله', 'لائلرود', 'ژرژی',
 ];
 
 // https://astro.build/config

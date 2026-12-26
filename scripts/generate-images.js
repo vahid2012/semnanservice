@@ -97,6 +97,9 @@ async function main() {
     { slugEn: 'deyhim' }, { slugEn: 'amirieh' }, { slugEn: 'sorkheh' }, { slugEn: 'roudbar' },
     { slugEn: 'fouladmahalleh' }, { slugEn: 'lalehrud' }, { slugEn: 'biarjmand' }, { slugEn: 'jorji' },
     { slugEn: 'sabzevar' }, { slugEn: 'neyshabur' },
+    { slugEn: 'dibaj' }, { slugEn: 'mojan' }, { slugEn: 'darjazin' },
+    { slugEn: 'kalate-khij' }, { slugEn: 'kalateh' }, { slugEn: 'roudyan' },
+    { slugEn: 'kohneabad' },
   ];
 
   let count = 0;
