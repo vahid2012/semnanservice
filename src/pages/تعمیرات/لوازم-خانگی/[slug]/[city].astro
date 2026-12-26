@@ -22,7 +22,7 @@ import {
 export async function getStaticPaths() {
   const paths: any[] = [];
   for (const appliance of appliances) {
-    for (const city of cities) {
+    for (const city of cities.filter((item) => item.indexed)) {
       paths.push({
         params: { slug: appliance.slug, city: city.slug },
         props: { appliance, city },
@@ -141,11 +141,13 @@ const schemas = [
     ))}
   </div>
 
-  <div class="review-box">
-    <div class="stars">{'★'.repeat(city.localReview.rating)}</div>
-    <p>«{city.localReview.text}»</p>
-    <p class="reviewer">— {city.localReview.customerName}، {city.name} ({city.localReview.date})</p>
-  </div>
+  {city.localReview.text && city.localReview.customerName && (
+    <div class="review-box">
+      <div class="stars">{'★'.repeat(city.localReview.rating)}</div>
+      <p>«{city.localReview.text}»</p>
+      <p class="reviewer">— {city.localReview.customerName}، {city.name} ({city.localReview.date})</p>
+    </div>
+  )}
 
   <h2>سایر خدمات تعمیر در {city.name} چیست؟</h2>
   <div class="horizontal-links">
