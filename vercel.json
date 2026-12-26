@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.semnan-service.ir"
+        }
+      ],
+      "destination": "https://semnan-service.ir/:path*",
+      "permanent": true
+    },
+    {
       "source": "/repair/:path*",
       "destination": "/تعمیرات/لوازم-خانگی/:path*",
       "statusCode": 301
