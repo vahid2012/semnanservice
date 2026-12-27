@@ -1,0 +1,6 @@
+/repair/* /تعمیرات/لوازم-خانگی/:splat 301
+/appliance/* /تعمیرات/لوازم-خانگی/:splat 301
+/towtruck/* /خودروبر/:splat 301
+/emdad-khodro/* /خودروبر/:splat 301
+/scrap/* /ضایعات/عمده/:splat 301
+/services/* /تعمیرات/لوازم-خانگی/:splat 301
