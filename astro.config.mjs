@@ -2,7 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const NOINDEX_CITY_SLUGS = [
+// These paths are intentionally excluded from sitemap.xml.
+// This does NOT add a robots noindex directive to the pages.
+const SITEMAP_EXCLUDED_CITY_SLUGS = [
   'سردخانه', 'سبزوار', 'نیشابور', 'کلاته-خیرآباد', 'دیهیم',
   'رودبار', 'فولادمحله', 'لائلرود', 'ژرژی',
 ];
@@ -18,7 +20,7 @@ export default defineConfig({
       },
       filter: (page) => {
         const decoded = decodeURIComponent(page);
-        for (const slug of NOINDEX_CITY_SLUGS) {
+        for (const slug of SITEMAP_EXCLUDED_CITY_SLUGS) {
           if (decoded.includes(`/خودروبر/${slug}/`)) return false;
           if (decoded.includes(`/ضایعات/عمده/${slug}/`)) return false;
           if (decoded.includes(`/${slug}/`) && decoded.includes('/تعمیرات/لوازم-خانگی/')) return false;
